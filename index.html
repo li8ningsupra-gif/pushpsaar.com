@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pushpsaar Perfumes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#090909;
+color:white;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+/* ========================= */
+/* TOP OFFER BAR */
+/* ========================= */
+
+.offer-bar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:60px;
+overflow:hidden;
+z-index:3000;
+display:flex;
+align-items:center;
+border-bottom:1px solid rgba(255,255,255,0.08);
+
+background:
+
+linear-gradient(
+90deg,
+#000000 0%,
+#120710 12%,
+#2b1021 28%,
+#5c1d44 50%,
+#2b1021 72%,
+#120710 88%,
+#000000 100%
+);
+
+box-shadow:
+0 0 25px rgba(255,105,180,0.15),
+0 0 40px rgba(0,0,0,0.5);
+}
+
+/* SHINE EFFECT */
+
+.offer-bar::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:50%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+);
+
+animation:shine 5s linear infinite;
+pointer-events:none;
+}
+
+/* TRACK */
+
+.offer-track{
+display:flex;
+align-items:center;
+white-space:nowrap;
+width:max-content;
+animation:autoScroll 20s linear infinite;
+}
+
+/* TEXT */
+
+.offer-track span{
+font-size:14px;
+font-weight:600;
+letter-spacing:2px;
+padding-right:70px;
+
+background:linear-gradient(
+90deg,
+#ffb7d8,
+#ffffff,
+#ff89c3,
+#ffffff,
+#ffb7d8
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-transform:uppercase;
+
+text-shadow:
+0 0 10px rgba(255,120,180,0.4);
+}
+
+/* AUTO SCROLL */
+
+@keyframes autoScroll{
+
+0%{
+transform:translateX(0%);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}
+
+/* SHINE */
+
+@keyframes shine{
+
+0%{
+left:-100%;
+}
+
+100%{
+left:150%;
+}
+
+}
+
+/* PAUSE ON HOVER */
+
+.offer-bar:hover .offer-track{
+animation-play-state:paused;
+cursor:grab;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+position:fixed;
+top:60px;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0, 0, 0, 0);
+/* remove blur on navbar background */
+-webkit-backdrop-filter:none;59110575
+backdrop-filter:none;
+z-index:2000;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:34px;
+font-family:'Cormorant Garamond',serif;
+color:#f7d2ae;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.nav-links{
+display:flex;
+gap:24px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:14px;
+position:relative;
+transition:0.3s;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:1px;
+background:#ffb7d8;
+transition:0.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.nav-links a:hover{
+color:#ffb7d8;
+}
+
+/* ========================= */
+/* HERO SECTION */
+/* ========================= */
+
+.hero{
+height:100vh;
+margin-top:60px;
+position:relative;
+overflow:hidden;
+
+background:
+
+linear-gradient(
+90deg,
+rgba(6,10,28,0.98) 0%,
+rgba(10,20,45,0.92) 18%,
+rgba(30,25,45,0.70) 40%,
+rgba(60,35,55,0.65) 55%,
+rgba(120,70,90,0.70) 75%,
+rgba(255,210,225,0.95) 100%
+),
+
+url("ChatGPT Image May 22, 2026, 08_11_00 PM - Copy - Copy(1).png"),
+
+url("31b1bca0-495b-46ef-be5d-9800c48ab5ef(2).png");
+
+background-size:
+cover,
+38% auto,
+38% auto;
+
+background-position:
+center,
+left center,
+right center;
+
+background-repeat:no-repeat;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+/* HERO GLOW */
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+
+background:
+
+radial-gradient(circle at left,
+rgba(66,122,255,0.22),
+transparent 40%),
+
+radial-gradient(circle at right,
+rgba(255,170,210,0.25),
+transparent 40%),
+
+linear-gradient(
+to bottom,
+rgba(255,255,255,0.03),
+rgba(0,0,0,0.45)
+);
+
+mix-blend-mode:screen;
+pointer-events:none;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,0.75),
+transparent 35%
+);
+
+pointer-events:none;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+position:relative;
+z-index:5;
+max-width:950px;
+}
+
+.hero-content h1{
+font-size:95px;
+font-family:'Cormorant Garamond',serif;
+color:#fff3e2;
+margin-bottom:18px;
+line-height:1;
+text-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.hero-content p{
+max-width:760px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#f3e5d8;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 40px;
+border-radius:50px;
+text-decoration:none;
+display:inline-block;
+font-size:15px;
+font-weight:600;
+transition:0.35s;
+}
+
+/* GIRLS BUTTON */
+
+.girls-btn{
+background:linear-gradient(135deg,#ff7eb6,#ffc2da);
+color:#2b0d18;
+box-shadow:0 0 25px rgba(255,182,213,0.35);
+}
+
+.girls-btn:hover{
+transform:translateY(-5px) scale(1.03);
+box-shadow:0 0 40px rgba(255,182,213,0.6);
+}
+
+/* BOYS BUTTON */
+
+.boys-btn{
+background:linear-gradient(135deg,#3c7dff,#8dd3ff);
+color:#08111d;
+box-shadow:0 0 25px rgba(126,200,255,0.35);
+}
+
+.boys-btn:hover{
+transform:translateY(-5px) scale(1.03);
+box-shadow:0 0 40px rgba(126,200,255,0.6);
+}
+
+/* ATTARS BUTTON */
+
+.attars-btn{
+background:linear-gradient(135deg,#8B5A2B,#D4A574);
+color:#fff;
+box-shadow:0 0 25px rgba(139,90,43,0.35);
+glow:0 0 15px rgba(255, 247, 0, 0.5);
+}
+
+.attars-btn:hover{
+transform:translateY(-5px) scale(1.03);
+box-shadow:0 0 40px rgba(212,165,116,0.6);
+}
+
+/* ========================= */
+/* ABOUT */
+/* ========================= */
+
+.about{
+padding:120px 8%;
+background:#140d12;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:58px;
+font-family:'Cormorant Garamond',serif;
+color:#f7d2ae;
+}
+
+.section-title p{
+margin-top:10px;
+color:#d8c3a5;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about-grid img{
+width:100%;
+border-radius:24px;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+.about-text{
+line-height:2;
+font-size:17px;
+color:#ead9c8;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+.footer{
+background:#090909;
+padding:35px;
+text-align:center;
+color:#b7a38b;
+font-size:14px;
+letter-spacing:1px;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:900px){
+
+.hero-content h1{
+font-size:58px;
+}
+
+.hero-content p{
+font-size:15px;
+line-height:1.8;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+.section-title h2{
+font-size:42px;
+}
+
+.buttons{
+flex-direction:column;
+align-items:center;
+}
+
+.hero{
+background-size:
+cover,
+52% auto,
+52% auto;
+}
+
+.offer-track span{
+font-size:11px;
+padding-right:40px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- OFFER BAR -->
+<!-- ========================= -->
+
+<div class="offer-bar">
+
+<div class="offer-track">
+
+<span>
+✦ PUSHPSAAR LUXURY PERFUMES ✦ BUY 2 GET 30% OFF ✦ FREE SHIPPING ✦ PREMIUM ATTARS ✦ LIMITED STOCK ✦
+</span>
+
+<span>
+✦ PUSHPSAAR LUXURY PERFUMES ✦ BUY 2 GET 30% OFF ✦ FREE SHIPPING ✦ PREMIUM ATTARS ✦ LIMITED STOCK ✦
+</span>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+Pushpsaar Perfumes
+</div>
+
+<div class="nav-links">
+
+<a href="#about">About</a>
+
+<a href="https://li8ningsupra-gif.github.io/puspsaarperfumes/">
+Girls
+</a>
+
+<a href="https://li8ningsupra-gif.github.io/puspsaarperfumesmale/">
+Mens
+</a>
+
+</div>
+
+</nav>
+
+<!-- ========================= -->
+<!-- HERO -->
+<!-- ========================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Luxury Attars & Perfumes
+</h1>
+
+<p>
+Authentic handcrafted fragrances inspired by Kannauj heritage,
+royal Mughal perfumery and timeless Indian luxury traditions.
+Crafted for elegance, confidence and unforgettable presence.
+</p>
+
+<div class="buttons">
+
+<a href="https://li8ningsupra-gif.github.io/puspsaarperfumes/"
+class="btn girls-btn">
+
+Girls Collection
+
+</a>
+
+<a href="https://li8ningsupra-gif.github.io/puspsaarperfumesmale/"
+class="btn boys-btn">
+
+Mens Collection
+
+</a>
+
+<a href="https://li8ningsupra-gif.github.io/puspsaarperfumesmalemitti/"
+class="btn attars-btn">
+
+Attars
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- ABOUT -->
+<!-- ========================= -->
+
+<section class="about" id="about">
+
+<div class="section-title">
+
+<h2>
+The Legacy Of Kannauj
+</h2>
+
+<p>
+The Perfume Capital Of India
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<img src="cf98b081-89bc-404e-a5fb-d6125d8924df.jpg">
+
+<div class="about-text">
+
+<p>
+Pushpsaar Perfumes preserves the authentic art of Kannauj attar making through traditional Deg Bhapka hydro-distillation methods.
+</p>
+
+<br>
+
+<p>
+Our fragrances are inspired by Indian flowers, sandalwood, mitti after rain and royal Mughal perfumery traditions.
+</p>
+
+<br>
+
+<p>
+Alcohol-free • Long-lasting • Skin-friendly • Premium craftsmanship
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<div class="footer">
+
+© 2026 Pushpsaar Perfumes — Crafted With Tradition & Luxury
+
+</div>
+
+<!-- ========================= -->
+<!-- MANUAL DRAGGING -->
+<!-- ========================= -->
+
+<script>
+
+const bar = document.querySelector('.offer-bar');
+const track = document.querySelector('.offer-track');
+
+let isDown = false;
+let startX;
+let currentTranslate = 0;
+
+bar.addEventListener('mousedown', (e) => {
+
+isDown = true;
+bar.style.cursor = 'grabbing';
+
+startX = e.pageX;
+
+track.style.animationPlayState = 'paused';
+
+});
+
+window.addEventListener('mouseup', () => {
+
+isDown = false;
+bar.style.cursor = 'grab';
+
+track.style.animationPlayState = 'running';
+
+});
+
+window.addEventListener('mousemove', (e) => {
+
+if(!isDown) return;
+
+e.preventDefault();
+
+const move = e.pageX - startX;
+
+track.style.transform =
+`translateX(${currentTranslate + move}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
